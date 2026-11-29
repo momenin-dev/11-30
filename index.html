@@ -1,1 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#101012" />
+  <meta name="description" content="180° — Sebuah cerita tentang perjalanan, kenangan, dan hal-hal yang masih tertinggal." />
+  <title>180° — 30 November 2026</title>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- OPENING -->
+  <section id="intro-screen" class="intro-screen">
+    <div class="intro-content">
+      <span class="intro-overline">A STORY THAT WAS</span>
+      <h1>180<span>°</span></h1>
+      <div class="intro-divider"></div>
+      <p>Some stories don't end.<br />They just change direction.</p>
+      <button id="enter-experience" class="intro-button">
+        Buka cerita <span>→</span>
+      </button>
+      <span class="intro-date">30 — 11 — 2026</span>
+    </div>
+    <div class="intro-grain"></div>
+  </section>
+
+  <!-- READING PROGRESS -->
+  <div id="reading-progress" class="reading-progress hidden">
+    <div class="progress-top">
+      <span class="progress-title">180°</span>
+      <span id="progress-label">00 / 15</span>
+    </div>
+    <div class="progress-track">
+      <div id="progress-fill" class="progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- AUDIO -->
+  <audio id="bg-music" loop preload="none">
+    <source src="audio/babak.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- BOOK -->
+  <main class="stage">
+    <div id="book" class="book">
+
+      <!-- 0. COVER -->
+      <article class="leaf" data-index="0">
+        <div class="leaf-front full-image-page cover-bg">
+          <div class="book-spine-shadow"></div>
+          <img src="bab/cover.png" alt="" class="full-bg-img" onerror="this.style.display='none'" />
+          <div class="cover-action-bar">
+            <button id="open-book-btn" class="btn-open-book">
+              Buka Buku →
+            </button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 1. CHAPTER 1 IMAGE -->
+      <article class="leaf" data-index="1">
+        <div class="leaf-front full-image-page">
+          <div class="book-spine-shadow"></div>
+          <img src="bab/bab1.png" alt="" class="full-bg-img" onerror="this.style.display='none'" />
+          <div class="image-bottom-nav">
+            <button class="nav-btn prev-btn" data-action="prev">← Sampul</button>
+            <span class="page-counter">1</span>
+            <button class="nav-btn next-btn" data-action="next">Baca →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 2. CHAPTER 1 STORY -->
+      <article class="leaf" data-index="2">
+        <div class="leaf-front story-page">
+          <div class="book-spine-shadow"></div>
+          <div class="story-scroll-area">
+            <p class="lead-para">
+              <span class="first-word">SETIAP</span> pertemuan selalu punya titik mulainya sendiri, seperti dua langkah kaki yang tanpa sengaja bertemu di pos pertama pendakian, lalu sepakat berjalan beriringan menikmati pemandangan yang sama.
+            </p>
+            <p>
+              Kita pernah berada di fase itu kan? menertawakan hal-hal sederhana, saling menguatkan saat elevasi terasa berat, dan percaya sepenuhnya bahwa langkah ini akan selalu menuju arah yang searah. Di titik itu, tidak pernah terlintas sedikit pun bahwa perjalanan ini suatu hari akan menemui persimpangan.
+            </p>
+            <p>
+              Semua kenangan baik di awal perjalanan itu tetap tersimpan rapi, bukan sebagai beban yang menyesakkan, melainkan sebagai bukti bahwa kita pernah berusaha sebaik mungkin untuk saling menjaga.
+            </p>
+          </div>
+          <div class="story-footer-bar">
+            <button class="nav-btn prev-btn" data-action="prev">←</button>
+            <span class="book-page-num">2</span>
+            <button class="nav-btn next-btn" data-action="next">Lanjut →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 3. BREAK 1 -->
+      <article class="leaf" data-index="3">
+        <div class="leaf-front full-image-page dark-bg">
+          <div class="book-spine-shadow dark-spine"></div>
+          <img src="jeda/jeda1.png" alt="" class="full-bg-img" onerror="this.style.display='none'" />
+          <div class="image-bottom-nav dark-nav-bar">
+            <button class="nav-btn dark-nav-btn" data-action="prev">←</button>
+            <span class="dark-page-num">3</span>
+            <button class="nav-btn dark-nav-btn" data-action="next">Bab 2 →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 4. CHAPTER 2 IMAGE -->
+      <article class="leaf" data-index="4">
+        <div class="leaf-front full-image-page">
+          <div class="book-spine-shadow"></div>
+          <img src="bab/bab2.png" alt="" class="full-bg-img" onerror="this.style.display='none'" />
+          <div class="image-bottom-nav">
+            <button class="nav-btn prev-btn" data-action="prev">←</button>
+            <span class="page-counter">4</span>
+            <button class="nav-btn next-btn" data-action="next">Baca →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 5. CHAPTER 2 STORY -->
+      <article class="leaf" data-index="5">
+        <div class="leaf-front story-page">
+          <div class="book-spine-shadow"></div>
+          <div class="story-scroll-area">
+            <p class="lead-para">
+              <span class="first-word">NAMUN,</span> layaknya cuaca di ketinggian yang tak pernah bisa ditebak, kabut itu datang secara perlahan dan membuat jarak pandang kita mengabur. Ada pilihan-pilihan yang akhirnya membuat langkah kita tidak lagi berada di jalur yang sama.
+            </p>
+            <p>
+              Bukan karena perjalanannya yang keliru, melainkan karena setiap orang pada akhirnya berhak menentukan ke puncak mana ia ingin berlabuh. Kadang, melepaskan genggaman adalah satu-satunya cara paling dewasa agar tidak ada lagi yang terluka di jalur yang salah.
+            </p>
+            <p>
+              Hari ini, tepat di tanggal 30 November, kamu resmi menapakkan kaki di pos perjalanan yang baru. Sebuah babak baru dalam usiamu yang bertambah, dan dari kejauhan, biarlah halaman-halaman berikutnya kutulis sebagai bentuk penghormatan atas perjalanan kita.
+            </p>
+          </div>
+          <div class="story-footer-bar">
+            <button class="nav-btn prev-btn" data-action="prev">←</button>
+            <span class="book-page-num">5</span>
+            <button class="nav-btn next-btn" data-action="next">Lanjut →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 6. BREAK 2 -->
+      <article class="leaf" data-index="6">
+        <div class="leaf-front full-image-page dark-bg">
+          <div class="book-spine-shadow dark-spine"></div>
+          <img src="jeda/jeda2.png" alt="" class="full-bg-img" onerror="this.style.display='none'" />
+          <div class="image-bottom-nav dark-nav-bar">
+            <button class="nav-btn dark-nav-btn" data-action="prev">←</button>
+            <span class="dark-page-num">6</span>
+            <button class="nav-btn dark-nav-btn" data-action="next">Bab 3 →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 7. CHAPTER 3 IMAGE -->
+      <article class="leaf" data-index="7">
+        <div class="leaf-front full-image-page">
+          <div class="book-spine-shadow"></div>
+          <img src="bab/bab3.png" alt="" class="full-bg-img" onerror="this.style.display='none'" />
+          <div class="image-bottom-nav">
+            <button class="nav-btn prev-btn" data-action="prev">←</button>
+            <span class="page-counter">7</span>
+            <button class="nav-btn next-btn" data-action="next">Baca →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 8. CHAPTER 3 STORY / BIRTHDAY -->
+      <article class="leaf" data-index="8">
+        <div class="leaf-front story-page">
+          <div class="book-spine-shadow"></div>
+          <div class="story-scroll-area">
+            <p class="lead-para">
+              <span class="first-word">SELAMAT</span> ulang tahun, Keyla Safa Nur Zahira Hermawan. Hari ini, aku langitkan semua doa terbaikku untuk kamu. Di pengembaraan hidupmu yang baru, semoga selalu dijaga jiwa maupun ragamu, dijauhkan dari segala hal buruk, dan tidak berkekurangan apa pun. Semoga hal-hal yang sempat membuatmu runtuh turut menjadi alasan untukmu bertumbuh lebih dewasa. Aku ingin melihatmu hidup dalam keadaan yang sebaik-baiknya, tanpa perlu lagi menyakiti atau disakiti.
+            </p>
+            <p>
+              Selamat memasuki usia yang akan lebih banyak menuntutmu untuk lebih bijak dalam menentukan segala hal, menimbang banyak pilihan, dan memegang teguh setiap komitmen. Kamu adalah pemegang kendali penuh atas hidupmu sendiri, semoga kali ini kamu lebih yakin dengan setiap langkah yang kamu pilih dan tidak mudah goyah lagi.
+            </p>
+            <p>
+              Di luar sana pasti ada banyak orang yang mendoakanmu dengan tulus, merapalkan harapan-harapan supaya kamu selalu dipertemukan dengan orang baik yang akan menjagamu sepanjang perjalanan. Dan hari ini, aku memilih menjadi salah satu dari ratusan raga "di luar sana" yang cuma bisa mengaminkan dari kejauhan tanpa lagi berada di barisan yang sama.
+            </p>
+          </div>
+          <div class="story-footer-bar">
+            <button class="nav-btn prev-btn" data-action="prev">←</button>
+            <span class="book-page-num">8</span>
+            <button class="nav-btn next-btn" data-action="next">Lanjut →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 9. BREAK 3 -->
+      <article class="leaf" data-index="9">
+        <div class="leaf-front full-image-page dark-bg">
+          <div class="book-spine-shadow dark-spine"></div>
+          <img src="jeda/jeda3.png" alt="" class="full-bg-img" onerror="this.style.display='none'" />
+          <div class="image-bottom-nav dark-nav-bar">
+            <button class="nav-btn dark-nav-btn" data-action="prev">←</button>
+            <span class="dark-page-num">9</span>
+            <button class="nav-btn dark-nav-btn" data-action="next">Bab 4 →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 10. CHAPTER 4 IMAGE -->
+      <article class="leaf" data-index="10">
+        <div class="leaf-front full-image-page">
+          <div class="book-spine-shadow"></div>
+          <img src="bab/bab4.png" alt="" class="full-bg-img" onerror="this.style.display='none'" />
+          <div class="image-bottom-nav">
+            <button class="nav-btn prev-btn" data-action="prev">←</button>
+            <span class="page-counter">10</span>
+            <button class="nav-btn next-btn" data-action="next">Baca →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 11. CHAPTER 4 STORY / GIFT -->
+      <article class="leaf" data-index="11">
+        <div class="leaf-front story-page">
+          <div class="book-spine-shadow"></div>
+          <div class="story-scroll-area">
+            <p class="lead-para">
+              <span class="first-word">TERIMA</span> kasih pernah membersamaiku dan mengisi satu babak dalam ceritaku, meski pada akhirnya cara kita selesai meninggalkan luka yang tidak mudah sembuh. Aku tidak lagi menunggu penjelasan atau kata maaf untuk hal yang memang sudah menjadi pilihanmu. Cukup biarlah semua itu selesai bersama waktu yang sudah berlalu.
+            </p>
+            <p>
+              Jika hari ini kamu dirayakan oleh dia yang kamu pilih, aku harap dia mampu memberimu rasa cukup yang kemarin tidak kamu temukan saat bersamaku. Selamat ulang tahun, Key. Berbahagialah dengan pilihanmu sekarang.
+            </p>
+
+            <p class="signature"></p>
+
+            <div class="gift-box">
+              <div class="gift-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                  <rect x="2" y="7" width="20" height="5"></rect>
+                  <line x1="12" y1="22" x2="12" y2="7"></line>
+                  <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                  <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+                </svg>
+              </div>
+              <p class="gift-caption">
+                titipan kecil di hari ulang tahunmu, semoga bermanfaat untuk hari ini.
+              </p>
+              <a
+                href="https://link.dana.id/kaget?c=ISI_LINK_DANA_KAGET_LU"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-gift"
+              >
+                Ambil Kado Kecil
+              </a>
+            </div>
+          </div>
+          <div class="story-footer-bar">
+            <button class="nav-btn prev-btn" data-action="prev">←</button>
+            <span class="book-page-num">11</span>
+            <button class="nav-btn next-btn" data-action="next">Lanjut →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 12. BREAK 4 -->
+      <article class="leaf" data-index="12">
+        <div class="leaf-front full-image-page dark-bg">
+          <div class="book-spine-shadow dark-spine"></div>
+          <img src="jeda/jeda4.png" alt="" class="full-bg-img" onerror="this.style.display='none'" />
+          <div class="image-bottom-nav dark-nav-bar">
+            <button class="nav-btn dark-nav-btn" data-action="prev">←</button>
+            <span class="dark-page-num">12</span>
+            <button class="nav-btn dark-nav-btn highlight-pulse" data-action="next">Bab 5 →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 13. CHAPTER 5 IMAGE -->
+      <article class="leaf" data-index="13">
+        <div class="leaf-front full-image-page">
+          <div class="book-spine-shadow"></div>
+          <img src="bab/bab5.png" alt="" class="full-bg-img" onerror="this.style.display='none'" />
+          <div class="image-bottom-nav">
+            <button class="nav-btn prev-btn" data-action="prev">←</button>
+            <span class="page-counter">13</span>
+            <button class="nav-btn next-btn" data-action="next">Baca →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 14. EPILOG -->
+      <article class="leaf" data-index="14">
+        <div class="leaf-front story-page">
+          <div class="book-spine-shadow"></div>
+          <div class="story-scroll-area">
+            <p class="lead-para">
+              <span class="first-word">AKU</span> memang tidak lagi mengusik langkahmu, namun bohong rasanya kalau aku berkata tidak merindukanmu. Bohong pula jika aku bilang aku ikhlas sepenuhnya untuk segala yang terjadi. Melihatmu terus berjalan tanpa menoleh sedikit pun ke arahku, malu rasanya kalau aku masih merindukan kenangannya. Entah karena dulu seluruh jiwaku pernah kuserahkan sepenuhnya padamu, or maybe it's just something I can't explain, rasanya terlalu janggal untuk ikhlas, seolah semua bab di antara kita telah ditutup, namun menyisakan begitu banyak tanda tanya.
+            </p>
+            <p>
+              <em>I hope</em> kamu selalu baik-baik saja di sana. <em>I still love you</em>, hari ini, lusa, dan seterusnya, bahkan di saat kamu memutuskan untuk tidak memilihku. Tunggu aku ya. Aku buktikan dan beri aku waktu berkembang menjadi seseorang yang layak kamu pilih nantinya.
+            </p>
+            <p>
+              Namun, jika pada akhirnya takdir memang menuliskan bahwa kamu tidak akan pernah mencintaiku lagi, terima kasih karena pernah mengizinkanku merasakan cintamu. Sebab bagiku, waktu-waktu itu adalah bagian hidup yang paling indah.
+            </p>
+            <p>
+              Dan di titik mana pun semesta membawamu pergi, ketahuilah bahwa di sudut waktu yang sama, aku pernah dan mungkin masih menjadi seseorang yang selalu mendoakan kebahagiaanmu lebih dari siapa pun.
+            </p>
+          <p>
+            Jika memang tak lagi ada kita di lembaran-lembaran berikutnya, biarlah tahun ini menjadi halaman terakhir tempat namamu kutulis. Setelahnya, aku berjanji untuk tak lagi membawa apa pun tentangmu ke hari-hari yang belum tiba. Seburuk apa pun ending kisah kita, sungguh, aku tidak pernah bisa membencimu. Aku tetap bersyukur pernah dipertemukan denganmu. Dan jika suatu hari kau ingin kembali, kau tahu di mana harus menemukanku. Selamat tinggal, manusia favoritku. Jaga dirimu baik-baik ya, Key.
+          </p>
+            <p class="signature">-ex</p>
+          </div>
+          <div class="story-footer-bar">
+            <button class="nav-btn prev-btn" data-action="prev">←</button>
+            <span class="book-page-num">14</span>
+            <button class="nav-btn next-btn" data-action="next">Penutup →</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+      <!-- 15. BACK COVER / FINAL -->
+      <article class="leaf" data-index="15">
+        <div class="leaf-front full-image-page dark-bg">
+          <div class="book-spine-shadow dark-spine"></div>
+          <img src="jeda/jeda5.png" alt="" class="full-bg-img" onerror="this.style.display='none'" />
+          <div class="image-bottom-nav dark-nav-bar">
+            <button class="nav-btn dark-nav-btn" data-action="prev">←</button>
+            <span class="dark-page-num">15</span>
+            <button id="close-book-btn" class="nav-btn dark-nav-btn">Tutup Buku ↺</button>
+          </div>
+        </div>
+        <div class="leaf-back">
+          <div class="back-paper-texture"></div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- MUSIC BUTTON -->
+  <button id="music-toggle" class="music-btn hidden" aria-label="Putar musik" title="Putar / Jeda Musik">
+    <span id="music-icon">▶</span>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
